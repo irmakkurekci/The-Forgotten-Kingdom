@@ -5,8 +5,7 @@
  * ----------------------------------------------------------------------------
  * REALM 5 — The Royal Advisor (REAL AI chat). -irm
  *
- * This is a fully working chatbot powered by the Vercel AI SDK. The browser
- * uses the `useChat` hook to stream answers from our server route at
+ * The browser uses the `useChat` hook to stream answers from our server route at
  * /api/advisor, where a language model plays a wise medieval court advisor
  * who teaches the kingdom's algorithms. -irm
  *
@@ -208,12 +207,22 @@ export function AdvisorRealm() {
         {/* If the model call fails, explain it plainly instead of going silent. -irm */}
         {error && (
           <div className="mx-4 mb-2 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive">
-            <p className="font-medium">The orb&apos;s magic could not reach the model.</p>
-            <p className="mt-1 text-xs leading-relaxed text-destructive/80">
-              This usually means the AI Gateway needs a valid credit card on file
-              to unlock its free credits. Add one in your Vercel dashboard under
-              AI, then try again. -irm
+            <p className="font-medium">
+              The kingdom&apos;s wisdom is powered by OpenAI magic, but the Royal
+              Advisor could not connect to the model.
             </p>
+            <p className="mt-2 text-xs leading-relaxed text-destructive/80">
+              If you downloaded this project from GitHub, ensure that:
+            </p>
+            <ol className="mt-1 list-decimal space-y-0.5 pl-5 text-xs leading-relaxed text-destructive/80">
+              <li>
+                A <code>.env.local</code> file exists
+              </li>
+              <li>
+                <code>OPENAI_API_KEY</code> is configured
+              </li>
+              <li>The application has been restarted</li>
+            </ol>
           </div>
         )}
 

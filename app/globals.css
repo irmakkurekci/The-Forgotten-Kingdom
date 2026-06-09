@@ -1,0 +1,249 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+/*
+  THE FORGOTTEN KINGDOM — dark fantasy palette. -irm
+  We keep a tight, cohesive set of tokens:
+    - background / card  : dark warm "stone"
+    - foreground         : aged "parchment" text
+    - primary (gold)     : royal accents, titles, primary buttons
+    - accent (rune cyan) : glowing magical highlights
+    - destructive (blood): used for the "active comparison" state
+  Everything else inherits so the whole UI feels handcrafted. -irm
+*/
+.dark {
+  --background: oklch(0.16 0.012 60); /* deep stone, slightly warm -irm */
+  --foreground: oklch(0.9 0.02 85); /* parchment text -irm */
+  --card: oklch(0.21 0.014 60); /* stone slab for panels -irm */
+  --card-foreground: oklch(0.9 0.02 85);
+  --popover: oklch(0.19 0.013 60);
+  --popover-foreground: oklch(0.9 0.02 85);
+  --primary: oklch(0.78 0.13 82); /* royal gold -irm */
+  --primary-foreground: oklch(0.18 0.02 70); /* dark text on gold -irm */
+  --secondary: oklch(0.27 0.014 60);
+  --secondary-foreground: oklch(0.9 0.02 85);
+  --muted: oklch(0.27 0.014 60);
+  --muted-foreground: oklch(0.65 0.02 80);
+  --accent: oklch(0.7 0.12 200); /* magical rune cyan -irm */
+  --accent-foreground: oklch(0.16 0.02 200);
+  --destructive: oklch(0.55 0.2 25); /* blood red for active compare -irm */
+  --destructive-foreground: oklch(0.95 0.02 85);
+  --border: oklch(0.32 0.02 70); /* faint gold-tinted edges -irm */
+  --input: oklch(0.27 0.014 60);
+  --ring: oklch(0.78 0.13 82);
+  --chart-1: oklch(0.78 0.13 82);
+  --chart-2: oklch(0.7 0.12 200);
+  --chart-3: oklch(0.55 0.2 25);
+  --chart-4: oklch(0.65 0.15 140);
+  --chart-5: oklch(0.6 0.18 300);
+  --sidebar: oklch(0.18 0.013 60);
+  --sidebar-foreground: oklch(0.9 0.02 85);
+  --sidebar-primary: oklch(0.78 0.13 82);
+  --sidebar-primary-foreground: oklch(0.18 0.02 70);
+  --sidebar-accent: oklch(0.27 0.014 60);
+  --sidebar-accent-foreground: oklch(0.9 0.02 85);
+  --sidebar-border: oklch(0.32 0.02 70);
+  --sidebar-ring: oklch(0.78 0.13 82);
+}
+
+@theme inline {
+  --font-sans: var(--font-body), 'Geist', 'Geist Fallback';
+  --font-serif: var(--font-display), 'Cinzel', serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/*
+  Custom atmospheric utilities for The Forgotten Kingdom. -irm
+  These are plain CSS classes (not Tailwind tokens) because they describe
+  bespoke visual effects (fog, runes, glow) that don't map cleanly to the
+  utility system. Beginner tip: it's fine to drop down to raw CSS for
+  one-off artistic effects instead of fighting the utility classes. -irm
+*/
+@layer utilities {
+  /* Faint engraved-rune grid that sits behind the battlefield. -irm */
+  .bg-rune-grid {
+    background-image:
+      linear-gradient(to right, oklch(0.78 0.13 82 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0.78 0.13 82 / 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+
+  /* Soft drifting fog wash layered over the whole page. -irm */
+  .bg-fog {
+    background:
+      radial-gradient(60% 50% at 50% 0%, oklch(0.7 0.12 200 / 0.08), transparent 70%),
+      radial-gradient(50% 40% at 80% 100%, oklch(0.78 0.13 82 / 0.06), transparent 70%);
+  }
+
+  /* Golden glowing text for titles. -irm */
+  .text-glow-gold {
+    text-shadow:
+      0 0 8px oklch(0.78 0.13 82 / 0.55),
+      0 0 22px oklch(0.78 0.13 82 / 0.25);
+  }
+}
+
+/*
+  ===========================================================================
+  WORLD ANIMATIONS — the living, breathing dark-fantasy atmosphere. -irm
+  ---------------------------------------------------------------------------
+  These are all done with pure CSS @keyframes instead of JavaScript. -irm
+  WHY CSS instead of JS for ambient motion?
+    - The browser animates these on the GPU compositor thread, so they keep
+      running smoothly even while React is busy re-rendering the sort. This is
+      the single biggest performance trick for "lots of ambient motion". -irm
+    - We ONLY animate `transform` and `opacity` (never width/top/left), because
+      those two properties don't trigger expensive layout recalculations. -irm
+  ===========================================================================
+*/
+
+/* Slow horizontal drift for the fog sheets. -irm */
+@keyframes fk-fog-drift {
+  0% { transform: translate3d(-6%, 0, 0) scale(1.1); }
+  50% { transform: translate3d(6%, -2%, 0) scale(1.15); }
+  100% { transform: translate3d(-6%, 0, 0) scale(1.1); }
+}
+
+/* Reverse drift so a second fog sheet moves opposite the first, adding depth
+   and parallax to the dark-fantasy atmosphere. -irm */
+@keyframes fk-fog-drift-rev {
+  0% { transform: translate3d(6%, 0, 0) scale(1.15); }
+  50% { transform: translate3d(-6%, 2%, 0) scale(1.1); }
+  100% { transform: translate3d(6%, 0, 0) scale(1.15); }
+}
+
+/* Embers / magical particles floating upward and fading. -irm */
+@keyframes fk-ember-rise {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 0.9; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-120px) translateX(12px); opacity: 0; }
+}
+
+/* Torch flame flicker — a quick, slightly random-feeling pulse. -irm */
+@keyframes fk-torch-flicker {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  25% { opacity: 1; transform: scale(1.08); }
+  50% { opacity: 0.7; transform: scale(0.96); }
+  75% { opacity: 0.95; transform: scale(1.04); }
+}
+
+/* Glowing rune that slowly breathes in and out. -irm */
+@keyframes fk-rune-pulse {
+  0%, 100% { opacity: 0.12; filter: drop-shadow(0 0 4px oklch(0.7 0.12 200 / 0.4)); }
+  50% { opacity: 0.4; filter: drop-shadow(0 0 14px oklch(0.7 0.12 200 / 0.8)); }
+}
+
+/* Gentle moon halo breathing. -irm */
+@keyframes fk-moon-glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.8; }
+}
+
+@layer utilities {
+  .animate-fog-drift { animation: fk-fog-drift 26s ease-in-out infinite; }
+  .animate-fog-drift-rev { animation: fk-fog-drift-rev 34s ease-in-out infinite; }
+  .animate-ember { animation: fk-ember-rise linear infinite; }
+  .animate-torch { animation: fk-torch-flicker 2.4s ease-in-out infinite; }
+  .animate-rune { animation: fk-rune-pulse 5s ease-in-out infinite; }
+  .animate-moon { animation: fk-moon-glow 8s ease-in-out infinite; }
+}
+
+/*
+  Respect users who prefer reduced motion. -irm
+  Accessibility matters: if the OS says "I get motion sick", we freeze the
+  ambient animations. Always honor this media query for decorative motion. -irm
+*/
+@media (prefers-reduced-motion: reduce) {
+  .animate-fog-drift,
+  .animate-fog-drift-rev,
+  .animate-ember,
+  .animate-torch,
+  .animate-rune,
+  .animate-moon {
+    animation: none !important;
+  }
+}
